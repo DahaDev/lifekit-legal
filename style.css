@@ -1,0 +1,64 @@
+:root {
+  --bg: #F4F4F8;
+  --card: #FFFFFF;
+  --text: #1C1C1E;
+  --muted: #6B6B73;
+  --line: #E5E5EA;
+  --teal: #0F9488;
+  --teal-soft: #E6F4F2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111114;
+    --card: #1C1C20;
+    --text: #F2F2F5;
+    --muted: #A1A1AA;
+    --line: #2C2C31;
+    --teal: #2DB8AA;
+    --teal-soft: #15302D;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+header { display: flex; align-items: center; gap: 12px; margin: 8px 0 24px; }
+header img { width: 44px; height: 44px; border-radius: 12px; }
+header a { color: var(--text); text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+nav { margin-left: auto; display: flex; gap: 6px; }
+nav a {
+  font-size: 14px; font-weight: 600; color: var(--teal); text-decoration: none;
+  padding: 6px 12px; border-radius: 999px; background: var(--teal-soft);
+}
+nav a[aria-current="page"] { background: var(--teal); color: #fff; }
+.card {
+  background: var(--card); border-radius: 28px; padding: 28px 24px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
+}
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; letter-spacing: -0.02em; }
+h2 { font-size: 19px; margin: 32px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+h1 + .updated + p, h2:first-of-type { margin-top: 24px; }
+.updated { color: var(--muted); font-size: 14px; margin: 0; }
+p, li { margin: 0 0 10px; }
+ul { padding-left: 22px; margin: 0 0 12px; }
+a { color: var(--teal); }
+.note {
+  background: var(--teal-soft); border-radius: 16px; padding: 14px 16px; margin: 20px 0 0;
+}
+footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 28px; }
+.links { display: grid; gap: 12px; margin-top: 20px; }
+.links a {
+  display: block; padding: 18px 20px; border-radius: 22px; background: var(--teal-soft);
+  color: var(--text); text-decoration: none; font-weight: 600;
+}
+.links a span { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+@media (max-width: 480px) {
+  .card { padding: 22px 18px; border-radius: 22px; }
+  h1 { font-size: 26px; }
+  header a { font-size: 18px; }
+}
