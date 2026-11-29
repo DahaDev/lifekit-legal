@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email confirmed · Lifekit</title>
+<meta name="description" content="Your Lifekit email address is confirmed.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .center { text-align: center; padding: 40px 24px; }
+  .center img { width: 72px; height: 72px; border-radius: 18px; margin-bottom: 16px; }
+  .btn { display: inline-block; margin-top: 18px; padding: 14px 28px; border-radius: 999px;
+         background: var(--teal); color: #fff; font-weight: 600; text-decoration: none; }
+  .small { color: var(--muted); font-size: 14px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="../mark.png" alt="">
+  <a href="../">Lifekit</a>
+</header>
+<main class="card center">
+  <img src="../mark.png" alt="">
+  <div id="ok">
+    <h1>Your email is confirmed</h1>
+    <p>You're all set. Go back to Lifekit on your phone and sign in with your email and password.</p>
+    <a class="btn" href="lifekit://sign-in">Open Lifekit</a>
+    <p class="small">If the button doesn't work, open the Lifekit app yourself. You can close this page.</p>
+  </div>
+  <div id="err" hidden>
+    <h1>This link didn't work</h1>
+    <p id="errmsg">The link may have expired or already been used.</p>
+    <p>Open Lifekit and try signing in. If your email isn't confirmed yet, sign up again with the same email to get a new link.</p>
+    <a class="btn" href="lifekit://sign-in">Open Lifekit</a>
+    <p class="small">Still stuck? Email <a href="mailto:lifekitvault@gmail.com">lifekitvault@gmail.com</a>.</p>
+  </div>
+</main>
+<footer>© 2026 Lifekit</footer>
+</div>
+<script>
+  // Supabase adds error details to the URL when a link is expired or invalid.
+  var p = new URLSearchParams(location.hash.slice(1) + '&' + location.search.slice(1));
+  if (p.get('error') || p.get('error_code')) {
+    document.getElementById('ok').hidden = true;
+    document.getElementById('err').hidden = false;
+    if (p.get('error_code') === 'otp_expired')
+      document.getElementById('errmsg').textContent = 'This link has expired.';
+  }
+  // Keep tokens or codes out of the address bar and history.
+  if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+</script>
+</body>
+</html>
